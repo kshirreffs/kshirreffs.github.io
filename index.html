@@ -49,7 +49,7 @@ nav b{font-weight:800;font-size:18px;margin-right:auto;white-space:nowrap}
 .facts div{font-size:14px;color:var(--muted)}
 .facts strong{display:block;font-size:24px;color:var(--ink);font-weight:800}
 .map{width:100%;height:auto;display:block}
-.map text{font-family:Overpass,system-ui,sans-serif}
+.map text{font-family:Overpass,system-ui,sans-serif;paint-order:stroke;stroke:var(--land);stroke-width:5px;stroke-linejoin:round}
 /* projects */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
 .proj{background:var(--card);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}
@@ -79,6 +79,7 @@ nav b{font-weight:800;font-size:18px;margin-right:auto;white-space:nowrap}
 /* about + skills */
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(24px,4vw,56px)}
 .edu{margin-bottom:22px}
+.me{font-size:clamp(18px,1.8vw,20px);margin-bottom:28px;max-width:62ch}
 .edu .meta{color:var(--muted);font-size:15px}
 .sk{display:grid;gap:14px}
 .sk div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
@@ -114,7 +115,7 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--land) 25%,transparent)
     <div class="legend">
       <h1>Katie Shirreffs</h1>
       <p class="lede">I study computer science and Mandarin Chinese at the University of Wisconsin–Madison, and I build AI tools, web apps and the software behind the yoga classes I teach.</p>
-      <p>Most recently I built an AI incident investigation agent as a software engineering intern at Microsoft.</p>
+      <p>After I graduate in May 2027, I'll join Microsoft as a software engineer in August 2027, where I interned last summer building an AI incident investigation agent.</p>
       <div class="btns">
         <a class="btn p" href="#projects">See my projects</a>
         <a class="btn" href="https://github.com/kshirreffs">GitHub</a>
@@ -129,7 +130,7 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--land) 25%,transparent)
     </div>
 
     <svg class="map" viewBox="0 0 640 520" role="img" aria-labelledby="mapT">
-      <title id="mapT">A contour map with a route linking Redmond, Madison and Taipei, the places Katie has studied and worked</title>
+      <title id="mapT">A contour map with a route linking Redmond, Madison and Taipei, the places Katie has studied and worked, with Redmond marked as where she starts at Microsoft in August 2027</title>
       <defs>
         <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
           <path d="M40 0H0V40" fill="none" stroke="var(--ink)" stroke-opacity=".08"/>
@@ -155,7 +156,8 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--land) 25%,transparent)
       <g>
         <circle cx="118" cy="120" r="11" fill="var(--mag)" stroke="var(--land)" stroke-width="4"/>
         <text x="138" y="108" font-weight="800" font-size="22" fill="var(--ink)">Redmond</text>
-        <text x="138" y="130" font-size="16" fill="var(--muted)">Microsoft, summer 2026</text>
+        <text x="138" y="130" font-size="16" fill="var(--muted)">Microsoft intern, summer 2026</text>
+        <text x="138" y="150" font-size="16" font-weight="800" fill="var(--mag)">Software engineer from Aug 2027</text>
       </g>
       <g>
         <circle cx="210" cy="250" r="14" fill="var(--mag)" stroke="var(--land)" stroke-width="4"/>
@@ -187,15 +189,15 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--land) 25%,transparent)
     <div class="grid">
       <article class="proj big">
         <div class="yr">Fall 2026 · Team capstone with Idea Fund VC</div>
-        <h3>IdeaFusion</h3>
-        <p>For the UW–Madison computer science capstone, my team built IdeaFusion for Idea Fund VC: one workspace where a brand team launching a new product can screen candidate names for trademark risk, then send the strongest names to an AI-simulated customer panel for feedback.</p>
+        <h3>Greenlight</h3>
+        <p>Launching a product means answering two questions: is the name safe to use, and how will customers react? Today that takes marketing teams months of consultants and surveys. For the UW–Madison computer science capstone, our team of four engineers built Greenlight for Idea Fund VC to answer both in one product.</p>
         <ul>
-          <li>Built the product setup flow and the name screening pages, with live progress, stop and retry, and runs that pick back up after a reload.</li>
-          <li>Added workspaces that keep every name tried, plus versioned settings so a new check or feedback study starts from the last one.</li>
-          <li>Wrote a mock screening API in Python, checked against our shared JSON schemas, so the UI could be tested before the real service existed.</li>
-          <li>Wrote Playwright and API test suites, reviewed 11 teammate pull requests, and led our team's final paper. We worked in Scrum sprints with weekly demos to our mentors.</li>
+          <li>Users set up workspaces and projects, screen candidate names for trademark risk, then send a name straight to an AI customer feedback panel, with the context carried over automatically.</li>
+          <li>Feedback panels run surveys with up to 100 AI respondents, built from real 2024 census demographic records, and results sit side by side with the name screening.</li>
+          <li>A React web app on a FastAPI and MariaDB backend, with one shared JSON contract for every tool so new products can plug in later.</li>
+          <li>My part: the product setup flow, the name screening pages with live progress, stop and retry, versioned workspace settings, a mock screening API and Playwright test suites. I also led our final paper.</li>
         </ul>
-        <div class="tags"><span>TypeScript</span><span>React</span><span>Python</span><span>Django</span><span>Playwright</span><span>Jira</span><span>Scrum</span></div>
+        <div class="tags"><span>React</span><span>TypeScript</span><span>Python</span><span>FastAPI</span><span>MariaDB</span><span>Docker</span><span>Playwright</span><span>Jira</span></div>
       </article>
 
       <article class="proj big">
@@ -248,6 +250,10 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--land) 25%,transparent)
     <h2>Experience</h2>
     <div class="tl">
       <div class="job">
+        <h3>Software Engineer, Microsoft</h3>
+        <div class="meta">Redmond, Washington · starting August 2027</div>
+      </div>
+      <div class="job">
         <h3>Software Engineering Intern, Microsoft</h3>
         <div class="meta">Redmond, Washington · June to August 2026</div>
         <ul>
@@ -287,7 +293,8 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--land) 25%,transparent)
 <section class="band" id="about">
   <div class="wrap two">
     <div>
-      <h2>About</h2>
+      <h2>About me</h2>
+      <p class="me">I'm a computer science and Mandarin Chinese student at UW–Madison who loves uncovering the why behind a challenge before designing the what and how. I've built AI tools at Microsoft, scalable apps with C#, .NET and Azure at TruStage, and AI features for Sherispeak.ai, a Chinese language learning platform. Beyond tech, I teach yoga and Pilates with a focus on inclusivity and growth. My passion is creating solutions, whether in code, classrooms or communities, that make a meaningful impact.</p>
       <div class="edu">
         <h3>University of Wisconsin–Madison</h3>
         <div class="meta">BS (Honors) in Computer Science and Mandarin Chinese · May 2027</div>
@@ -300,15 +307,15 @@ footer .wrap{border-top:1px solid color-mix(in srgb,var(--land) 25%,transparent)
       </div>
       <div class="edu">
         <h3>Outside class</h3>
-        <p>I lead the Door of Hope Robotics Club with Badger Volunteers, where I organized two guest speaker series with UW–Madison researchers, and I teach kids to code with Code to Connect.</p>
+        <p>I love reading, playing guitar, hiking and skiing.</p>
       </div>
     </div>
     <div>
       <h2>Skills</h2>
       <div class="sk">
         <div><b>Languages</b><span>Java, Python, C, C#, JavaScript, TypeScript, SQL, Go, HTML, CSS</span></div>
-        <div><b>Frameworks</b><span>React, Django, .NET, TensorFlow, PyTorch, Playwright</span></div>
-        <div><b>Cloud and tools</b><span>Azure, AWS, Azure DevOps, Git, Jira, Linux, VS Code, PyCharm, SSMS</span></div>
+        <div><b>Frameworks</b><span>React, FastAPI, Django, .NET, TensorFlow, PyTorch, Playwright</span></div>
+        <div><b>Cloud and tools</b><span>Azure, AWS, Azure DevOps, Docker, Git, Jira, Linux, VS Code, PyCharm, SSMS</span></div>
         <div><b>Practices</b><span>Agile and Scrum, object-oriented design, unit, integration and end-to-end testing, CI/CD, AI agents and evaluation</span></div>
         <div><b>Spoken</b><span>English, Mandarin Chinese (professional)</span></div>
       </div>
